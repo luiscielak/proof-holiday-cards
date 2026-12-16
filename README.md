@@ -4,7 +4,7 @@ Holiday Cards is a holiday card generator built like a Sol LeWitt wall drawing. 
 
 This folder holds the whole trail behind it: the one-page brief, every file the six stages wrote, the finished prototype, and the rule files that guided each stage. It was prepared for the Proof Meetup Philadelphia lightning talk on Dec 17, 2026.
 
-**Live app:** https://proof-rule-cards.netlify.app
+**Live app:** https://proofphilly.com/holidays
 
 ## The rules
 
@@ -72,7 +72,7 @@ python3 -m http.server 8737
 
 Then open http://127.0.0.1:8737. Try a different rule, then a different seed, then put the first seed back: the same card returns.
 
-The same prototype is online at https://proof-rule-cards.netlify.app.
+The same prototype is online at https://proofphilly.com/holidays.
 
 ## Run notes
 
