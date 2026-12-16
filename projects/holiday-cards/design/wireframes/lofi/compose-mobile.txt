@@ -1,0 +1,55 @@
+Compose (Mobile)
+================
+
++--------------------------------------+
+| [*] Holiday Cards     HOLIDAY EDITION | [S1] Header
+| Write a rule. Get a card nobody      |
+| else has.                            |
++--------------------------------------+
+| +----------------------------------+ | [S2] Card preview
+| | [IMG:1200×1680]                  | |
+| | +------------------------------+ | |
+| | | ~~~ art draws in here ~~~    | | | [A1]
+| | |                              | | |
+| | +------------------------------+ | |
+| | For Jordan Rivera                | | [A2]
+| | Warm wishes for the new year     | |
+| | RULE 01 · SHORT LINES · SEED 1217| |
+| +----------------------------------+ |
+| +- - - - - - - - - - - - - - - - - + | [S3] The instruction
+| | THE INSTRUCTION                  | |
+| | On a grid, draw one short line   | | [A3]
+| | in each square...                | |
+| | Placing 120 of 210 marks  Again  | | [A4]
+| +- - - - - - - - - - - - - - - - - + |
+| +----------------------------------+ | [S4] Settings
+| | To                               | |
+| | [Input: Jordan Rivera          ] | |
+| | Message                          | |
+| | [Input: Warm wishes...         ] | |
+| | Rule                             | |
+| | (o) Short lines  ( ) Arcs        | |
+| | ( ) Color bands  ( ) From center | |
+| | ( ) Not straight ( ) Stars       | |
+| | Palette                          | |
+| | (o) Proof ( ) Primary ( ) Frost  | |
+| | Seed                             | |
+| | [Input: 1217    ] [Button: Shuffle]| [A5]
+| | [Button: **Download PNG**] [Copy] || [A6]
+| | Saved card-lines-proof-1217.png  | |
+| +----------------------------------+ |
++--------------------------------------+
+
+A1: Art draws mark by mark over about 2.5 s. Loading state: "Drawing..." until fonts load.
+A2: Blank name hides the "For" line. Long names shrink to fit (max 28 chars).
+A3: Shows the rule's full words with the seed filled in. Updates with the rule.
+A4: Live count of marks placed. "Draw it again" replays the animation.
+A5: Error state: seed "abc" -> red border, "Use a whole number from 1 to 999999." Download disabled.
+A6: Success state: status line under the buttons. Error: "Could not make the PNG. Try again."
+Empty state: there is none. The page opens with a sample card (seed 1217) so it never starts blank.
+
+Flow Hooks:
+- Next: Save (Mobile) after Download PNG or Copy link
+- Prev: none (entry screen)
+
+Related FRs: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-010

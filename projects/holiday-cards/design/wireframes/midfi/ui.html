@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mid-fi overview: Holiday Cards</title>
+<style>
+:root{--bg:#F5F5F5;--s:#FFF;--b:#262626;--t:#171717;--m:#525252;--sel:#D4D4D4;--err:#B91C1C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:40px 56px 8px}h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}header p{margin:0;color:var(--m)}
+nav{display:flex;gap:18px;padding:12px 56px 0;font-size:14px}nav a{color:var(--t)}
+.row{display:flex;gap:56px;align-items:flex-start;padding:32px 56px 56px;flex-wrap:wrap}
+.cap{font:600 12px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--m);margin:0 0 12px}
+.phone{width:300px;height:620px;border:10px solid #1f1f1f;border-radius:44px;background:var(--bg);overflow:hidden;position:relative}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#1f1f1f;border-radius:20px;z-index:2}
+.phone .in{padding:54px 14px 14px;display:grid;gap:12px;transform-origin:top left}
+.browser{width:840px;border:2px solid var(--b);border-radius:12px;background:var(--bg);overflow:hidden}
+.bar{height:36px;border-bottom:2px solid var(--b);display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--s)}
+.bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--b)}.bar span{margin-left:12px;flex:1;height:20px;border:1.5px solid #a3a3a3;border-radius:6px;font:11px/17px ui-monospace,monospace;color:var(--m);padding-left:8px}
+.desk{display:grid;grid-template-columns:1fr 300px;gap:28px;padding:22px 28px 28px}
+.hdr{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--m)}.hdr b{color:var(--t);font-size:15px}
+.cardf{background:var(--s);border:2px solid var(--b);border-radius:14px;box-shadow:6px 6px 0 var(--b);padding:8px}
+.art{aspect-ratio:1040/1140;border:2px solid var(--b);border-radius:4px;background:repeating-linear-gradient(45deg,#e5e5e5 0 6px,#fafafa 6px 12px);display:grid;place-items:center;font:600 11px ui-monospace,monospace;color:var(--m)}
+.ttl{height:14px;width:70%;background:#404040;border-radius:3px;margin:10px 0 6px}.sub{height:9px;width:55%;background:#a3a3a3;border-radius:3px}.meta{height:6px;width:60%;background:#d4d4d4;border-radius:3px;margin:12px 0 4px}
+.ins{border:1.5px dashed #a3a3a3;border-radius:10px;padding:10px;background:#fafafa;font:11px/1.5 ui-monospace,monospace}.ins small{display:block;color:var(--m);margin-bottom:4px}
+.panel{background:var(--s);border:2px solid var(--b);border-radius:14px;box-shadow:4px 4px 0 var(--b);padding:14px;display:grid;gap:10px}
+.lbl{font-weight:700;font-size:12px}.inp{height:34px;border:1.5px solid var(--b);border-radius:8px;font-size:12px;padding:7px 10px;color:var(--m)}.inp.err{border-color:var(--err);background:#fef2f2}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.opt{border:1.5px solid var(--b);border-radius:8px;padding:6px 8px;font-size:11px;font-weight:600}.opt.on{background:var(--sel);box-shadow:2px 2px 0 var(--b)}
+.btns{display:grid;grid-template-columns:1fr auto;gap:6px}.btn{border:2px solid var(--b);border-radius:999px;text-align:center;font-weight:700;font-size:12px;padding:8px 12px}.btn.p{background:var(--sel)}
+.e{color:var(--err);font-size:11px;font-weight:600}.ok{color:#15803D;font-size:11px;font-weight:600}
+table{border-collapse:collapse;margin:0 56px 48px;background:var(--s);font-size:13px}td,th{border:1.5px solid var(--b);padding:8px 12px;text-align:left}
+</style></head><body>
+<header><h1>Holiday Cards: mid-fi overview</h1><p>Structure, hierarchy and states. Grayscale on purpose; brand arrives in hi-fi.</p></header>
+<nav><a href="tokens.md">tokens.md</a><a href="components.md">components.md</a><a href="screens/compose.md">screens/compose.md</a><a href="screens/save.md">screens/save.md</a></nav>
+<div class="row" id="compose">
+ <div><p class="cap">Compose, phone</p>
+  <div class="phone"><div class="in">
+   <div class="hdr"><b>Holiday Cards</b><span>HOLIDAY EDITION</span></div>
+   <div class="cardf"><div class="art">ART DRAWS HERE</div><div class="ttl"></div><div class="sub"></div><div class="meta"></div></div>
+   <div class="ins"><small>THE INSTRUCTION</small>On a grid, draw one short straight line in each square...</div>
+   <div class="panel"><div class="lbl">To</div><div class="inp">Jordan Rivera</div></div>
+  </div></div></div>
+ <div><p class="cap">Compose, browser</p>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>rule-cards/?rule=lines&amp;palette=proof&amp;seed=1217</span></div>
+   <div class="hdr" style="padding:16px 28px 0"><b>Holiday Cards</b><span>Write a rule. Get a card nobody else has.</span></div>
+   <div class="desk">
+    <div style="display:grid;gap:14px;justify-items:center"><div class="cardf" style="width:330px"><div class="art">ART DRAWS HERE</div><div class="ttl"></div><div class="sub"></div><div class="meta"></div></div>
+    <div class="ins" style="width:330px"><small>THE INSTRUCTION</small>On a grid, draw one short straight line in each square. Each line goes one of four ways... <br><small style="margin-top:6px">PLACING 120 OF 210 MARKS</small></div></div>
+    <div class="panel"><div class="lbl">To</div><div class="inp">Jordan Rivera</div><div class="lbl">Message</div><div class="inp">Warm wishes for the new year</div>
+     <div class="lbl">Rule</div><div class="opts"><div class="opt on">Short lines</div><div class="opt">Arcs</div><div class="opt">Color bands</div><div class="opt">From the center</div><div class="opt">Not straight</div><div class="opt">Stars</div></div>
+     <div class="lbl">Palette</div><div class="opts"><div class="opt on">Proof</div><div class="opt">Primary</div><div class="opt">Evergreen</div><div class="opt">Frost</div></div>
+     <div class="lbl">Seed</div><div class="btns"><div class="inp">1217</div><div class="btn">Shuffle</div></div>
+     <div class="btns"><div class="btn p">Download PNG</div><div class="btn">Copy link</div></div></div>
+   </div></div></div>
+</div>
+<div class="row" id="states" style="padding-top:0">
+ <div><p class="cap">Save, phone: success</p><div class="phone" style="height:300px"><div class="in"><div class="panel"><div class="btns"><div class="btn p">Download PNG</div><div class="btn">Copy</div></div><div class="ok">Saved card-arcs-evergreen-1217.png</div></div></div></div></div>
+ <div><p class="cap">Compose, phone: seed error</p><div class="phone" style="height:300px"><div class="in"><div class="panel"><div class="lbl">Seed</div><div class="inp err">abc</div><div class="e">Use a whole number from 1 to 999999.</div><div class="btns"><div class="btn p" style="opacity:.5">Download PNG</div><div class="btn">Copy</div></div></div></div></div></div>
+ <div><p class="cap">Compose, phone: loading</p><div class="phone" style="height:300px"><div class="in"><div class="cardf"><div class="art" style="aspect-ratio:auto;height:170px">DRAWING...</div></div></div></div></div>
+</div>
+<table><tr><th>Screen</th><th>Phone</th><th>Browser</th><th>States shown</th></tr><tr><td>Compose</td><td>yes</td><td>yes</td><td>default, loading, error</td></tr><tr><td>Save</td><td>yes</td><td>in Compose</td><td>success</td></tr></table>
+</body></html>

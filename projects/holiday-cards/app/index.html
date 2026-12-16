@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FEF852">
+<meta name="description" content="Make a holiday card from a written rule, in the spirit of Sol LeWitt's wall drawings. Same seed, same card.">
+<meta property="og:title" content="Holiday Cards | Proof">
+<meta property="og:description" content="Make a holiday card from a written rule. Same seed, same card.">
+<meta property="og:type" content="website">
+<title>Holiday Cards | Proof</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%226%22 width=%2220%22 height=%2220%22 rx=%224%22 fill=%22%23FEF852%22 stroke=%22%23111%22 stroke-width=%223%22 transform=%22rotate(12 16 16)%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to card settings</a>
+
+<header class="hero">
+  <img class="wm" src="assets/wordmark.png" alt="Proof" width="901" height="289">
+  <div class="meta"><span class="pill">Holiday cards</span><span class="series">Holiday Cards</span></div>
+  <p class="tag">Pick a written rule. Get a card nobody else has.</p>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Card preview">
+    <div class="frame" id="frame" data-state="loading">
+      <canvas id="card" width="1200" height="1680" role="img" aria-label="Generated holiday card"></canvas>
+      <div class="drawing" aria-hidden="true">Drawing&hellip;</div>
+    </div>
+    <div class="instruction" aria-live="polite">
+      <div class="eyebrow">The instruction</div>
+      <p id="instruction-text"></p>
+      <p class="inspired" id="inspired"></p>
+      <div class="meter"><span id="marks">0 marks</span><button type="button" class="link" id="replay">Draw it again</button></div>
+    </div>
+  </section>
+
+  <form class="panel" id="controls" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="to"><span class="n">1</span>Who is it for?</label>
+      <input id="to" name="to" type="text" maxlength="28" value="Jordan Rivera" aria-describedby="to-help" autocapitalize="words" enterkeyhint="done">
+      <p class="help" id="to-help">Type a name to replace this one. Up to 28 characters. Blank hides the name.</p>
+      <label class="sub" for="msg">Message</label>
+      <input id="msg" name="msg" type="text" maxlength="40" value="Warm wishes for the new year" aria-describedby="msg-help" enterkeyhint="done">
+      <p class="help" id="msg-help">Up to 40 characters.</p>
+    </div>
+
+    <fieldset class="field">
+      <legend><span class="n">2</span>Pick a rule</legend>
+      <div class="rules" id="rules"></div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend><span class="n">3</span>Pick a palette</legend>
+      <div class="palettes" id="palettes"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="seed"><span class="n">4</span>Shuffle the seed</label>
+      <div class="seedrow">
+        <input id="seed" name="seed" type="text" inputmode="numeric" maxlength="6" value="1217" aria-describedby="seed-help seed-error">
+        <button type="button" class="btn" id="shuffle">Shuffle</button>
+      </div>
+      <p class="help" id="seed-help">Same seed, same card. Every time.</p>
+      <p class="error" id="seed-error" role="alert" hidden>Use a whole number from 1 to 999999.</p>
+    </div>
+
+    <div class="field">
+      <div class="lab"><span class="n">5</span>Send it</div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="share" hidden>Share card</button>
+        <button type="button" class="btn primary" id="download">Download PNG</button>
+        <button type="button" class="btn" id="copy">Copy link</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <a class="jump" href="#inspiration">Where do the rules come from? <span aria-hidden="true">&darr;</span></a>
+  </form>
+</main>
+
+<section class="inspo" id="inspiration" aria-labelledby="inspo-h">
+  <div class="inspo-in">
+    <span class="pill">Inspiration</span>
+    <h2 id="inspo-h">The artist who wrote his drawings as instructions</h2>
+    <div class="explain">
+      <p>Sol LeWitt (1928 to 2007) was a leading figure in Conceptual art. Starting in 1968 he made wall drawings that began as written instructions. The owner of a piece received only the instructions, and other people drew it on the wall. The same instruction can look different on every wall, but it is always the same rule.</p>
+      <p class="pull">&ldquo;The idea becomes a machine that makes the art.&rdquo;<span>Sol LeWitt, &ldquo;Paragraphs on Conceptual Art,&rdquo; Artforum, 1967</span></p>
+      <p>Holiday Cards works the same way. Each rule below is written in plain words, and the app carries it out with a seed standing in for the drafter's choices. Our rules are our own take, inspired by the works on this page, not his exact instructions.</p>
+    </div>
+
+    <h3 class="grp">In Philadelphia</h3>
+    <div class="works" id="works-philly"></div>
+    <ul class="also" id="also"></ul>
+
+    <h3 class="grp">Elsewhere, and the rules they inspired</h3>
+    <div class="works" id="works-else"></div>
+
+    <p class="fine">No images of LeWitt's works are shown here because they are under copyright and the museums do not offer them for reuse. The small cards are made by this app. Facts and instruction text come from the linked pages.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="assets/wordmark.png" alt="Proof" width="120">
+  <p>A Proof community project for builders in Philadelphia. Nothing you type leaves your phone.</p>
+</footer>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+<script src="inspiration.js"></script>
+</body>
+</html>

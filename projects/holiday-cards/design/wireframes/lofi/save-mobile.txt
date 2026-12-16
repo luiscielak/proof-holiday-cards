@@ -1,0 +1,31 @@
+Save (Mobile)
+=============
+
++--------------------------------------+
+| [S1] Settings panel, bottom          |
+| ...                                  |
+| [Button: **Download PNG**] [Copy link]
+|                                      |
+| [*] Saved card-arcs-evergreen-1217.png  [A1]
++--------------------------------------+
+| [S2] System sheet (iOS share / save) |
+| +----------------------------------+ |
+| | [IMG:120×168] card-arcs-...png   | | [A2]
+| | [Button: Save to Photos]         | |
+| | [Button: Messages]               | |
+| +----------------------------------+ |
++--------------------------------------+
+
+Copy link:
+| [*] Link copied. It opens this exact card.  [A3]
+
+A1: Success text replaces any earlier status. Announced to screen readers (role=status).
+A2: The browser handles the file. The page does not build its own share sheet.
+A3: Where clipboard access is blocked, a prompt shows the link to copy by hand.
+Error: "Could not make the PNG. Try again." in red. Loading: none, export is instant.
+
+Flow Hooks:
+- Next: none (end of flow)
+- Prev: Compose (Mobile)
+
+Related FRs: FR-008, FR-009

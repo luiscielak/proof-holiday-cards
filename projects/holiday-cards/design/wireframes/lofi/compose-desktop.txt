@@ -1,0 +1,37 @@
+Compose (Desktop)
+=================
+
++------------------------------------------------------------------------------------------+
+| [*] Holiday Cards  HOLIDAY EDITION             Write a rule. Get a card nobody else has. | [S1]
++------------------------------------------------------------------------------------------+
+|                                                                                          |
+|   +----------------------------------------+     +----------------------------------+    |
+|   | [IMG:1200×1680]                        |     | To                               |    | [S4]
+|   | +------------------------------------+ |     | [Input: Jordan Rivera          ] |    |
+|   | |                                    | |     | Message                          |    |
+|   | |   ~~~ art draws in here ~~~        | | [A1]| [Input: Warm wishes...         ] |    |
+|   | |                                    | |     | Rule                             |    |
+|   | |                                    | |     | (o) Short lines  ( ) Arcs        |    |
+|   | +------------------------------------+ |     | ( ) Color bands  ( ) From center |    |
+|   | For Jordan Rivera                      |     | ( ) Not straight ( ) Stars       |    |
+|   | Warm wishes for the new year           |     | Palette                          |    |
+|   | RULE 01 · SHORT LINES · SEED 1217      |     | (o) Proof ( ) Primary ( ) ...    |    |
+|   +----------------------------------------+     | Seed                             |    |
+|   +- - - - - - - - - - - - - - - - - - - - +     | [Input: 1217   ] [Button: Shuffle]|   | [A5]
+|   | THE INSTRUCTION                        |     | [Button: **Download PNG**] [Copy]|    | [A6]
+|   | On a grid, draw one short line in each |     | Saved card-lines-proof-1217.png  |    |
+|   | square. Each line goes one of four...  |     +----------------------------------+    |
+|   | Placing 120 of 210 marks    Again      |  [S3]   (panel is sticky on scroll)         |
+|   +- - - - - - - - - - - - - - - - - - - - +                                             |
++------------------------------------------------------------------------------------------+
+
+A1: Same as mobile. Card preview max 520 px wide, centered in its column.
+A3: Instruction sits under the card so the words and the drawing are read together.
+A5: Same error state as mobile.
+A6: Same success and error states as mobile.
+
+Flow Hooks:
+- Next: Save (Desktop)
+- Prev: none
+
+Related FRs: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-010

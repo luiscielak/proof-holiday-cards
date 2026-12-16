@@ -1,0 +1,23 @@
+Save (Desktop)
+==============
+
++----------------------------------+
+| ...                              |
+| [Button: **Download PNG**] [Copy]|
+| [*] Saved card-arcs-evergreen-1217.png   [A1]
++----------------------------------+
+         |
+         v
++------------------------------------------+
+| Browser downloads bar                    |  [A2]
+| card-arcs-evergreen-1217.png   1.1 MB    |
++------------------------------------------+
+
+A1: Same status line as mobile.
+A2: File name holds rule, palette and seed, so the card can always be made again.
+
+Flow Hooks:
+- Next: none
+- Prev: Compose (Desktop)
+
+Related FRs: FR-008, FR-009

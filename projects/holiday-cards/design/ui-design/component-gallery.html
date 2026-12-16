@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hi-fi component gallery: Holiday Cards</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter-Variable.ttf);font-weight:100 900}
+@font-face{font-family:"Fira Code";src:url(fonts/FiraCode-Variable.ttf);font-weight:300 700}
+:root{--paper:#F6F4EF;--ink:#111;--y:#FEF852;--w:#fff;--stone:#E4E1D6;--muted:#5A5852;--danger:#C92A2A;--ok:#15803D}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1680px;margin:0 auto;padding:48px 56px 64px}
+.eyebrow{font:500 13px "Fira Code",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:56px;line-height:1.02;letter-spacing:-.045em;margin:8px 0 6px;font-weight:800}h2{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}
+.lead{color:var(--muted);margin:0 0 36px;font-size:18px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px}
+.tile{background:var(--w);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sw div{border:2px solid var(--ink);border-radius:10px;height:64px;padding:6px 8px;font:500 11px "Fira Code",monospace;display:flex;align-items:flex-end}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 15px Inter;min-height:48px;padding:10px 20px;border:2.5px solid var(--ink);border-radius:999px;background:var(--w)}
+.btn.p{background:var(--y);box-shadow:4px 4px 0 var(--ink)}.btn.f{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--y)}.btn.d{opacity:.5;box-shadow:none}
+.lab{font-weight:700;font-size:14px;margin:12px 0 6px}.inp{min-height:46px;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;font-size:15px;background:var(--w)}
+.inp.e{border-color:var(--danger);background:#FFF5F5}.err{color:var(--danger);font-size:13px;font-weight:600;margin-top:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt{border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font-weight:600;font-size:14px;line-height:1.25}.opt small{display:block;font:500 11px "Fira Code",monospace;color:var(--muted)}.opt.on{background:var(--y);box-shadow:3px 3px 0 var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin-top:10px}.chk i{width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:14px}.chk i.on{background:var(--y)}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--ink);margin-top:6px}.tabs span{padding:8px 14px;font-weight:600;font-size:14px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0}.tabs span.on{border-color:var(--ink);background:var(--y);margin-bottom:-2px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}th,td{border-bottom:1.5px solid var(--stone);padding:7px 4px;text-align:left}th{font:500 11px "Fira Code",monospace;text-transform:uppercase;color:var(--muted)}
+.dialog{border:3px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);padding:18px;background:var(--w);max-width:320px}.dialog h3{margin:0 0 6px;font-size:18px}.dialog p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.devices{display:flex;gap:40px;align-items:flex-end;margin-top:28px}
+.phone{width:300px;border:11px solid #161616;border-radius:46px;background:var(--paper);overflow:hidden;position:relative;padding:58px 14px 18px}
+.phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:86px;height:25px;background:#161616;border-radius:20px}
+.cf{background:var(--w);border:2.5px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);padding:7px}.cf img{display:block;width:100%;border-radius:4px}
+.browser{flex:1;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.bar{height:38px;border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--w)}.bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}.bar i:first-child{background:var(--y)}
+.row{display:flex;gap:18px;padding:22px}.row .cf{flex:1}
+.mini{font:500 11px "Fira Code",monospace;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin:10px 0 0}
+</style></head><body><div class="wrap">
+<div class="eyebrow">/hifi · design/ui-design/component-gallery.html</div>
+<h1>Holiday Cards, hi-fi kit</h1><p class="lead">Paper, ink and one yellow. The color lives in the cards.</p>
+<div class="grid">
+ <div class="tile"><h2>Color roles</h2><div class="sw">
+  <div style="background:#F6F4EF">PAPER</div><div style="background:#111;color:#fff">INK</div><div style="background:#FEF852">YELLOW</div><div style="background:#E4E1D6">STONE</div></div>
+  <h2 style="margin-top:20px">Card palettes</h2><div class="sw">
+  <div style="background:linear-gradient(90deg,#111 25%,#FEF852 25% 50%,#FF5FA2 50% 75%,#3B6CFF 75%)"></div><div style="background:linear-gradient(90deg,#1F5C3F 25%,#C8102E 25% 50%,#D9A441 50% 75%,#FBF4E9 75%)"></div><div style="background:linear-gradient(90deg,#0E1E3A 25%,#9CC9F5 25% 50%,#5B8DEF 50% 75%,#F4F7FB 75%)"></div><div style="background:linear-gradient(90deg,#111 25%,#FEF852 25% 50%,#FF5FA2 50% 75%,#22C55E 75%)"></div></div>
+  <h2 style="margin-top:20px">Buttons</h2><div class="btns"><span class="btn p">Download PNG</span><span class="btn">Shuffle</span><span class="btn f">Focus</span><span class="btn p d">Disabled</span></div>
+ </div>
+ <div class="tile"><h2>Inputs and select</h2>
+  <div class="lab">To</div><div class="inp">Jordan Rivera</div>
+  <div class="lab">Seed</div><div class="inp e" style="font-family:'Fira Code'">abc</div><div class="err">Use a whole number from 1 to 999999.</div>
+  <div class="lab">Rule</div><div class="opts"><div class="opt on">Short lines<small>RULE 01</small></div><div class="opt">Arcs<small>RULE 02</small></div></div>
+  <div class="chk"><i class="on">&#10003;</i>Animate the drawing</div>
+ </div>
+ <div class="tile"><h2>Tabs, table, dialog</h2>
+  <div class="tabs"><span class="on">Card</span><span>Rule</span><span>Share</span></div>
+  <table><tr><th>Rule</th><th>Marks</th><th>Seed</th></tr><tr><td>Arcs from the corners</td><td>196</td><td>1217</td></tr><tr><td>Not straight lines</td><td>66</td><td>1217</td></tr></table>
+  <div class="dialog" style="margin-top:16px"><h3>Copy this link</h3><p>It opens this exact card.</p><div class="btns"><span class="btn p">Copy</span><span class="btn">Close</span></div></div>
+ </div>
+</div>
+<div class="devices">
+ <div class="phone"><div class="cf"><img src="assets/card-arcs-evergreen.png" alt="Arcs card, Evergreen"></div><p class="mini">Rule 02 · seed 1217</p></div>
+ <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="row">
+  <div class="cf"><img src="assets/card-waves-midnight.png" alt=""></div><div class="cf"><img src="assets/card-stars-primary.png" alt=""></div><div class="cf"><img src="assets/card-lines-proof.png" alt=""></div><div class="cf"><img src="assets/card-bands-frost.png" alt=""></div></div></div>
+</div>
+</div></body></html>
