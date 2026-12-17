@@ -9,69 +9,111 @@
 <meta property="og:title" content="Holiday Cards | Proof">
 <meta property="og:description" content="Make a holiday card from a written rule. Same seed, same card.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://proofphilly.com/holidays/">
+<meta property="og:url" content="https://proofphilly.com/holidays/">
+<meta name="twitter:card" content="summary">
 <title>Holiday Cards | Proof</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%226%22 width=%2220%22 height=%2220%22 rx=%224%22 fill=%22%23FEF852%22 stroke=%22%23111%22 stroke-width=%223%22 transform=%22rotate(12 16 16)%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="studio">
 <a class="skip" href="#controls">Skip to card settings</a>
 
 <header class="hero">
   <img class="wm" src="assets/wordmark.png" alt="Proof" width="901" height="289">
-  <div class="meta"><span class="pill">Holiday cards</span><span class="series">Holiday Cards</span></div>
+  <div class="meta"><span class="series">Holiday Cards</span></div>
   <p class="tag">Pick a written rule. Get a card nobody else has.</p>
 </header>
 
 <main class="layout">
   <section class="stage" aria-label="Card preview">
+    <div class="instruction" id="prompt" aria-live="polite">
+      <div class="prompt-head">
+        <div class="eyebrow">The prompt<span class="rule-name" id="rule-name"></span></div>
+        <div class="prompt-tools">
+          <span class="marks" id="marks">0 marks</span>
+          <button type="button" class="link" id="replay">Draw it again</button>
+        </div>
+      </div>
+      <p id="instruction-text"></p>
+      <div class="editbar" id="editbar">
+        <button type="button" class="ebtn" id="write-own" aria-haspopup="dialog">Write your own</button>
+        <button type="button" class="ebtn" id="reset-rule" hidden>Reset to LeWitt's original</button>
+      </div>
+      <p class="edit-hint" id="edit-hint" role="status" aria-live="polite">Tap any highlighted word to change LeWitt's rule.</p>
+      <p class="inspired" id="inspired"></p>
+    </div>
     <div class="frame" id="frame" data-state="loading">
       <canvas id="card" width="1200" height="1680" role="img" aria-label="Generated holiday card"></canvas>
       <div class="drawing" aria-hidden="true">Drawing&hellip;</div>
     </div>
-    <div class="instruction" aria-live="polite">
-      <div class="eyebrow">The instruction</div>
-      <p id="instruction-text"></p>
-      <p class="inspired" id="inspired"></p>
-      <div class="meter"><span id="marks">0 marks</span><button type="button" class="link" id="replay">Draw it again</button></div>
-    </div>
+      <div class="chips" id="chips">
+        <button type="button" class="chip tappable" id="chip-to" aria-haspopup="dialog"></button>
+        <button type="button" class="chip tappable" id="chip-palette" aria-haspopup="dialog"></button>
+        <button type="button" class="chip tappable" id="chip-seed" aria-haspopup="dialog"></button>
+      </div>
   </section>
 
   <form class="panel" id="controls" autocomplete="off" novalidate>
-    <div class="field">
-      <label for="to"><span class="n">1</span>Who is it for?</label>
-      <input id="to" name="to" type="text" maxlength="28" value="Jordan Rivera" aria-describedby="to-help" autocapitalize="words" enterkeyhint="done">
-      <p class="help" id="to-help">Type a name to replace this one. Up to 28 characters. Blank hides the name.</p>
-      <label class="sub" for="msg">Message</label>
-      <input id="msg" name="msg" type="text" maxlength="40" value="Warm wishes for the new year" aria-describedby="msg-help" enterkeyhint="done">
-      <p class="help" id="msg-help">Up to 40 characters.</p>
+    <div class="panel-title">
+      <img class="wm-sm" src="assets/wordmark.png" alt="Proof" width="901" height="289">
+      <span class="series">Holiday Cards</span>
+      <a class="title-link" href="#inspiration" id="inspo-open">About the rules</a>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Card settings">
+      <button type="button" class="tab" role="tab" id="tab-text" aria-controls="grp-text" data-tab="text"><span>Text</span></button>
+      <button type="button" class="tab" role="tab" id="tab-rule" aria-controls="grp-rule" data-tab="rule"><span>Rule</span></button>
+      <button type="button" class="tab" role="tab" id="tab-palette" aria-controls="grp-palette" data-tab="palette"><span>Palette</span></button>
+      <button type="button" class="tab" role="tab" id="tab-seed" aria-controls="grp-seed" data-tab="seed"><span>Seed</span></button>
     </div>
 
-    <fieldset class="field">
-      <legend><span class="n">2</span>Pick a rule</legend>
-      <div class="rules" id="rules"></div>
-    </fieldset>
-
-    <fieldset class="field">
-      <legend><span class="n">3</span>Pick a palette</legend>
-      <div class="palettes" id="palettes"></div>
-    </fieldset>
-
-    <div class="field">
-      <label for="seed"><span class="n">4</span>Shuffle the seed</label>
-      <div class="seedrow">
-        <input id="seed" name="seed" type="text" inputmode="numeric" maxlength="6" value="1217" aria-describedby="seed-help seed-error">
-        <button type="button" class="btn" id="shuffle">Shuffle</button>
+    <div class="groups" id="groups">
+      <div class="field grp" id="grp-text" role="tabpanel" aria-labelledby="tab-text" data-grp="text">
+        <label for="to"><span class="n">1</span>Who is it for?</label>
+        <input id="to" name="to" type="text" maxlength="28" value="Jordan Rivera" aria-describedby="to-help" autocapitalize="words" enterkeyhint="done">
+        <p class="help" id="to-help">Type a name to replace this one. Up to 28 characters. Blank hides the name.</p>
+        <label class="sub" for="msg">Message</label>
+        <input id="msg" name="msg" type="text" maxlength="40" value="Warm wishes for the new year" aria-describedby="msg-help" enterkeyhint="done">
+        <p class="help" id="msg-help">Up to 40 characters.</p>
+        <label class="sub" for="from">Who is it from?</label>
+        <div class="fromrow">
+          <input id="from" name="from" type="text" maxlength="24" placeholder="Your name" aria-describedby="from-help" autocapitalize="words" enterkeyhint="done">
+          <label class="switch" for="brand"><input id="brand" name="brand" type="checkbox" role="switch" checked><span class="track" aria-hidden="true"></span><span class="switch-t">Show Proof</span></label>
+        </div>
+        <p class="help" id="from-help">Your name goes on the signature at the bottom of the card. Turn off Show Proof to sign without the logo.</p>
       </div>
-      <p class="help" id="seed-help">Same seed, same card. Every time.</p>
-      <p class="error" id="seed-error" role="alert" hidden>Use a whole number from 1 to 999999.</p>
+
+      <fieldset class="field grp" id="grp-rule" role="tabpanel" aria-labelledby="tab-rule" data-grp="rule">
+        <legend><span class="n">2</span>Pick a rule</legend>
+        <div class="rules" id="rules"></div>
+      </fieldset>
+
+      <fieldset class="field grp" id="grp-palette" role="tabpanel" aria-labelledby="tab-palette" data-grp="palette">
+        <legend><span class="n">3</span>Pick a palette</legend>
+        <div class="palettes" id="palettes"></div>
+      </fieldset>
+
+      <div class="field grp" id="grp-seed" role="tabpanel" aria-labelledby="tab-seed" data-grp="seed">
+        <label for="seed"><span class="n">4</span>Shuffle the seed</label>
+        <div class="seedrow">
+          <input id="seed" name="seed" type="text" inputmode="numeric" maxlength="6" value="1217" aria-describedby="seed-help seed-error">
+          <button type="button" class="btn" id="shuffle">Shuffle</button>
+        </div>
+        <p class="help" id="seed-help">Same seed, same card. Every time.</p>
+        <p class="error" id="seed-error" role="alert" hidden>Use a whole number from 1 to 999999.</p>
+      </div>
     </div>
 
-    <div class="field">
+    <div class="field send">
       <div class="lab"><span class="n">5</span>Send it</div>
       <div class="actions">
-        <button type="button" class="btn primary" id="share" hidden>Share card</button>
-        <button type="button" class="btn primary" id="download">Download PNG</button>
-        <button type="button" class="btn" id="copy">Copy link</button>
+        <button type="button" class="btn primary" id="share">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Share</span></button>
+        <button type="button" class="btn" id="save">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Save</span></button>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
@@ -79,6 +121,11 @@
   </form>
 </main>
 
+</div>
+
+<dialog class="inspo-dialog" id="inspo-dialog" aria-label="About the rules">
+<div class="inspo-scroll">
+<button type="button" class="btn inspo-close" id="inspo-close">Close</button>
 <section class="inspo" id="inspiration" aria-labelledby="inspo-h">
   <div class="inspo-in">
     <span class="pill">Inspiration</span>
@@ -89,11 +136,11 @@
       <p>Holiday Cards works the same way. Each rule below is written in plain words, and the app carries it out with a seed standing in for the drafter's choices. Our rules are our own take, inspired by the works on this page, not his exact instructions.</p>
     </div>
 
-    <h3 class="grp">In Philadelphia</h3>
+    <h3 class="grp-h">In Philadelphia</h3>
     <div class="works" id="works-philly"></div>
     <ul class="also" id="also"></ul>
 
-    <h3 class="grp">Elsewhere, and the rules they inspired</h3>
+    <h3 class="grp-h">Elsewhere, and the rules they inspired</h3>
     <div class="works" id="works-else"></div>
 
     <p class="fine">No images of LeWitt's works are shown here because they are under copyright and the museums do not offer them for reuse. The small cards are made by this app. Facts and instruction text come from the linked pages.</p>
@@ -104,6 +151,76 @@
   <img src="assets/wordmark.png" alt="Proof" width="120">
   <p>A Proof community project for builders in Philadelphia. Nothing you type leaves your phone.</p>
 </footer>
+</div>
+</dialog>
+
+
+<dialog class="sheet" id="save-sheet" aria-labelledby="save-h">
+  <div class="sheet-in">
+    <h2 id="save-h">Save your card</h2>
+    <p class="sheet-tip" id="save-tip">Touch and hold the card, then tap Save to Photos.</p>
+    <img id="save-img" alt="Your finished holiday card">
+    <p class="sheet-link">Seed link: <a id="save-link" href="#"></a></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="save-share" hidden>Share or save</button>
+      <button type="button" class="btn" id="save-copy">Copy link</button>
+      <button type="button" class="btn" id="save-close">Done</button>
+    </div>
+    <p class="status" id="save-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<dialog class="sheet picker" id="tok-sheet" aria-labelledby="tok-h">
+  <div class="sheet-in">
+    <h2 id="tok-h">Change a word</h2>
+    <div class="tok-opts" id="tok-opts" role="group" aria-labelledby="tok-h"></div>
+    <div class="sheet-actions"><button type="button" class="btn" id="tok-close">Done</button></div>
+  </div>
+</dialog>
+
+<dialog class="sheet own" id="own-sheet" aria-labelledby="own-h">
+  <div class="sheet-in">
+    <h2 id="own-h">Write your own rule</h2>
+    <p class="sheet-tip" id="own-tip">Rewrite the instruction in your own words and see the card follow along.</p>
+    <label class="vh" for="own-text">Your instruction</label>
+    <textarea id="own-text" rows="4" maxlength="240" enterkeyhint="done" aria-describedby="own-read"></textarea>
+    <div class="own-read" id="own-read" aria-live="polite"></div>
+    <p class="own-credit">After Sol LeWitt. Your version starts from his idea of a drawing made from written instructions.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="own-reset">Reset to LeWitt's original</button>
+      <button type="button" class="btn primary" id="own-done">Use this rule</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sheet picker" id="to-sheet" aria-labelledby="to-sheet-h">
+  <form class="sheet-in" method="dialog" id="to-form">
+    <h2 id="to-sheet-h">Who is it for?</h2>
+    <label class="vh" for="to-edit">Who is it for?</label>
+    <input id="to-edit" type="text" maxlength="28" autocapitalize="words" enterkeyhint="done" autocomplete="off" aria-describedby="to-edit-help">
+    <p class="sheet-note" id="to-edit-help">The card updates as you type, up to 28 characters. Leave it blank to hide the name.</p>
+    <div class="sheet-actions"><button type="submit" class="btn primary" id="to-done">Done</button></div>
+  </form>
+</dialog>
+
+<dialog class="sheet picker" id="seed-sheet" aria-labelledby="seed-sheet-h">
+  <form class="sheet-in" method="dialog" id="seed-form">
+    <h2 id="seed-sheet-h">Change the seed</h2>
+    <label class="vh" for="seed-edit">Seed</label>
+    <div class="seedrow">
+      <input id="seed-edit" type="text" inputmode="numeric" maxlength="6" enterkeyhint="done" autocomplete="off" aria-describedby="seed-edit-help seed-edit-error">
+      <button type="button" class="btn dice" id="seed-dice"><span aria-hidden="true">&#9861;</span> Shuffle</button>
+    </div>
+    <p class="sheet-note" id="seed-edit-help">Same seed, same card. Every time. Shuffle picks a new seed.</p>
+    <p class="error" id="seed-edit-error" role="alert" hidden>Use a whole number from 1 to 999999.</p>
+    <div class="sheet-actions"><button type="submit" class="btn primary" id="seed-done">Done</button></div>
+  </form>
+</dialog>
+<dialog class="sheet picker" id="pal-sheet" aria-labelledby="pal-sheet-h">
+  <div class="sheet-in">
+    <h2 id="pal-sheet-h">Pick a palette</h2>
+    <div class="pal-opts" id="pal-opts" role="group" aria-labelledby="pal-sheet-h"></div>
+    <div class="sheet-actions"><button type="button" class="btn" id="pal-close">Done</button></div>
+  </div>
+</dialog>
 <script src="rules.js"></script>
 <script src="app.js"></script>
 <script src="inspiration.js"></script>
